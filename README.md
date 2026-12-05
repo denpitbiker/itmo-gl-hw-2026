@@ -1,55 +1,19 @@
-![build_cmake_status](https://github.com/sadads1337/mse-gl-hw-template/actions/workflows/build_cmake.yml/badge.svg)
+# HW02 Morphing
 
-# ITMO OpenGL homework template 2026
+The Morph slider opens the Colosseum into a straight arcade. Use the display menu to compare the scene with and without SSAO or view the raw and filtered buffers.
 
-This project is based on [mse-gl-hw-template](https://github.com/sadads1337/mse-gl-hw-template).
+## Run
 
-Qt based demo project to demonstrate how to use and implement basic 3D graphics features.
-No optimizations exists. Use only for educational purposes.
+Open `CMakeLists.txt` in Qt Creator with a desktop Qt 6 kit, or run these commands on macOS with Homebrew Qt.
 
-## Purposes
+```sh
+cmake -S . -B build-morph -DCMAKE_PREFIX_PATH="$(brew --prefix qtbase)" -DCMAKE_BUILD_TYPE=Release
+cmake --build build-morph --parallel
+./build-morph/itmo-gl-hw-2026
+```
 
-Help students with their submission is the main goal of this repository. Do not use this code in production!!!
+## Camera
 
-## Requirements
+Hold the left mouse button and drag to look around. WASD moves the camera, Q/E moves it down/up, Shift speeds it up, and R resets the view.
 
-- git [https://git-scm.com](https://git-scm.com);
-- C++17 compatible compiler;
-- CMake 3.10+ [https://cmake.org/](https://cmake.org/);
-- Qt 5 [https://www.qt.io/](https://www.qt.io/);
-- (Optionally) Your favourite IDE;
-- (Optionally) Ninja build [https://ninja-build.org/](https://ninja-build.org/).
-
-## Assets
-
-- [KhronosGroup/glTF-Sample-Models](https://github.com/KhronosGroup/glTF-Sample-Models/tree/master/2.0)
-
-## 3d-party libs
-
-- [glm](https://github.com/g-truc/glm)
-- [GSL](https://github.com/microsoft/GSL)
-- [tinygltf](https://github.com/syoyo/tinygltf)
-
-## Hardware requirements
-
-- GPU with OpenGL 3+ support.
-
-## Build from console
-
-- Clone this repository `git clone <url> <path>`;
-- Go to root folder `cd <path-to-repo-root>`;
-- Create and go to build folder `mkdir -p build-release; cd build-release`;
-- Run CMake `cmake .. -G <generator-name> -DCMAKE_PREFIX_PATH=<path-to-qt-installation> -DCMAKE_BUILD_TYPE=Release`;
-- Run build. For Ninja generator it looks like `ninja -j<number-of-threads-to-build>`.
-
-## Build with MSVC
-
-- Clone this repository `git clone <url> <path>`;
-- Open root folder in IDE;
-- Build, possibly specify build configurations and path to Qt library.
-
-## Run and debug
-
-- Since we link with Qt dynamically don't forget to add `<qt-path>/<abi-arch>/bin` and `<qt-path>/<abi-arch>/plugins/platforms` to `PATH` variable.
-
-https://github.com/sadads1337/mse-gl-hw-template
+[Coliseum from Poly by Google](https://sketchfab.com/3d-models/coliseum-from-poly-by-google-53f641690ca14a1382d9318309d5be1d) by IronEqual is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
