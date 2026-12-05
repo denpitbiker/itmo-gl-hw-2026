@@ -1,6 +1,6 @@
 #include "openglwidget.h"
 
-#include <iostream>
+#include <algorithm>
 
 OpenGLWidget::OpenGLWidget(QOpenGLWidget *parent)
     : QOpenGLWidget(parent)
@@ -8,7 +8,8 @@ OpenGLWidget::OpenGLWidget(QOpenGLWidget *parent)
 
 void OpenGLWidget::initializeGL()
 {
-    initializeOpenGLFunctions();
+    if (!initializeOpenGLFunctions())
+        qFatal("OpenGL 3.3 core is required");
     onInit();
 
     fpsTimer_.start();
@@ -16,11 +17,8 @@ void OpenGLWidget::initializeGL()
 
 void OpenGLWidget::resizeGL(const int width, const int height)
 {
-    // Qt5
-    // const auto dpr = devicePixelRatio();
-    // onResize(static_cast<size_t>(width * dpr), static_cast<size_t>((height ? height : 1) * dpr));
-
-    onResize(static_cast<size_t>(width), static_cast<size_t>(height ? height : 1));
+    const auto scale = devicePixelRatioF();
+    onResize(std::max(1, qRound(width * scale)), std::max(1, qRound(height * scale)));
 }
 
 void OpenGLWidget::paintGL()
